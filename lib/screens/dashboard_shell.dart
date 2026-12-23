@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../providers/admin_state.dart';
 import '../widgets/admin_sidebar.dart';
 import '../widgets/admin_topbar.dart';
+import 'app_branding_screen.dart';
 import 'banners_notifications_screen.dart';
 import 'coupons_offers_screen.dart';
 import 'customers_management_screen.dart';
@@ -35,6 +36,7 @@ class DashboardShell extends StatelessWidget {
       BannersNotificationsScreen(),
       RegionsBranchesScreen(),
       SettingsScreen(),
+      AppBrandingScreen(),
     ];
 
     return Scaffold(
