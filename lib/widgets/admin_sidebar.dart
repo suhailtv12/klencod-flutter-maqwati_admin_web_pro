@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+import '../providers/admin_state.dart';
 import '../theme/admin_theme.dart';
 
 class AdminSidebar extends StatelessWidget {
@@ -14,7 +16,7 @@ class AdminSidebar extends StatelessWidget {
     required this.onLogout,
   });
 
-  static const List<Map<String, dynamic>> items = [
+  static const List> items = [
     {'label': 'نظرة عامة', 'icon': Icons.dashboard_rounded},
     {'label': 'التتبع المباشر LIVE', 'icon': Icons.radar_rounded},
     {'label': 'إدارة الطلبات', 'icon': Icons.receipt_long_rounded},
@@ -26,10 +28,12 @@ class AdminSidebar extends StatelessWidget {
     {'label': 'البانرات والإشعارات', 'icon': Icons.campaign_rounded},
     {'label': 'المناطق ورسوم التوصيل', 'icon': Icons.map_rounded},
     {'label': 'الربط والواتساب والإعدادات', 'icon': Icons.settings_rounded},
+    {'label': 'هوية التطبيق والشعار', 'icon': Icons.palette_rounded},
   ];
 
   @override
   Widget build(BuildContext context) {
+    final state = context.watch<AdminState>();
     return Container(
       width: 266,
       color: AdminColors.deepForest,
@@ -46,31 +50,49 @@ class AdminSidebar extends StatelessWidget {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(Icons.eco_rounded, color: AdminColors.emerald, size: 28),
+                  clipBehavior: Clip.antiAlias,
+                  child: state.logoUrl.trim().isNotEmpty
+                      ? Image.network(
+                          state.logoUrl.trim(),
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => const Icon(
+                            Icons.eco_rounded,
+                            color: AdminColors.emerald,
+                            size: 28,
+                          ),
+                        )
+                      : const Icon(
+                          Icons.eco_rounded,
+                          color: AdminColors.emerald,
+                          size: 28,
+                        ),
                 ),
                 const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'مقوتي',
-                      style: GoogleFonts.cairo(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w900,
-                        height: 1.0,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        state.appName.trim().isEmpty ? 'مقوتي' : state.appName,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.cairo(
+                          color: Colors.white,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w900,
+                          height: 1.0,
+                        ),
                       ),
-                    ),
-                    Text(
-                      'FULL CONTROL v2',
-                      style: GoogleFonts.montserrat(
-                        color: AdminColors.limeAccent,
-                        fontSize: 9,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1.2,
+                      Text(
+                        'FULL CONTROL v2',
+                        style: GoogleFonts.montserrat(
+                          color: AdminColors.limeAccent,
+                          fontSize: 9,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1.2,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),
