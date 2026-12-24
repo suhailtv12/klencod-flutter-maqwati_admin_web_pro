@@ -16,7 +16,7 @@ class AdminSidebar extends StatelessWidget {
     required this.onLogout,
   });
 
-  static const List> items = [
+  static const List items = [
     {'label': 'نظرة عامة', 'icon': Icons.dashboard_rounded},
     {'label': 'التتبع المباشر LIVE', 'icon': Icons.radar_rounded},
     {'label': 'إدارة الطلبات', 'icon': Icons.receipt_long_rounded},
