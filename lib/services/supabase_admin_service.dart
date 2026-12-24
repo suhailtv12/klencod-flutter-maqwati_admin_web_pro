@@ -24,7 +24,7 @@ class SupabaseAdminService {
     return [];
   }
 
-  Future?> insertRow(
+  Future insertRow(
     String table,
     Map<String, dynamic> data,
   ) async {
