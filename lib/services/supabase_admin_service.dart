@@ -19,7 +19,7 @@ class SupabaseAdminService {
     if (res.statusCode != 200) return [];
     final decoded = jsonDecode(res.body);
     if (decoded is List) {
-      return decoded.cast>();
+      return decoded;
     }
     return [];
   }
