@@ -7,7 +7,7 @@ class SupabaseAdminService {
   String get _rest => SupabaseConfig.restUrl;
   Map<String, String> get _headers => SupabaseConfig.headers;
 
-  Future<List>> fetchTable(
+  Future<List> fetchTable(
     String table, {
     String? query,
   }) async {
