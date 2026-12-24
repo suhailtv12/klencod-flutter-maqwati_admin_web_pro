@@ -51,7 +51,7 @@ class AdminState extends ChangeNotifier {
   final List<AdminCoupon> coupons = [];
   final List<AdminRegion> regions = [];
   final List<TopUpRequest> topUpRequests = [];
-  final List> pushLogs = [];
+  final List pushLogs = [];
 
   double get todayRevenue => orders
       .where((o) => o.status != 'ملغي')
